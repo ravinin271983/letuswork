@@ -1,0 +1,64 @@
+.keyword-tag {
+  background-color: #007bff; /* Background color for the keyword */
+  color: white;             /* Text color for contrast */
+  padding: 5px 15px;        /* Spacing around the text */
+  border-radius: 20px;      /* Rounds the corners */
+  display: inline-block;    /* Ensures background wraps correctly */
+  margin-right: 5px;
+  margin-bottom: 5px;
+}
+.text-large {
+  font-size: 1.25rem; /* Larger text size */
+}
+.developer-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* background-color:  rgb(99, 61, 229); */
+  padding: 5px 5px 5px 5px;
+  height: 100%;
+}
+.developer-meta {
+  width: 100%;
+  flex: 1 1 100%;
+  padding: 5px 5px 5px 5px;
+  color: rgb(24, 24, 24);
+  font-size: 16px;
+  font-family: "Neue Montreal", neue-montreal-fallback, Arial, Helvetica, sans-serif;
+}
+.flex-full-width {
+  flex: 1 1 100%;
+  width: 100%;
+  display: block;
+}
+.developer-details {
+  padding-left: 5px;
+  height: 100%;
+}
+.developer-head {
+  width: 100%;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  background-color:  rgb(100, 57, 228);
+  padding: 5px 5px 5px 5px;
+}
+.developer-name {
+  width: 100%;
+  flex: 1 1 100%;
+  align-content: center;
+}
+.developer-profile-desc {
+  flex: 1 1 60%;
+  height: 100%;
+}
+.developer-description {
+  width: 100%;
+  flex: 1 1 100%;
+  margin-bottom: 5px;
+}
+.rounded-full {
+  border-radius: 50%;
+  border: 1px solid rgb(255, 255, 255);
+}

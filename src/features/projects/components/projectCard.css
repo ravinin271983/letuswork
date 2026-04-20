@@ -1,0 +1,24 @@
+.keyword-tag {
+  background-color: #007bff; /* Background color for the keyword */
+  color: white;             /* Text color for contrast */
+  padding: 5px 15px;        /* Spacing around the text */
+  border-radius: 20px;      /* Rounds the corners */
+  display: inline-block;    /* Ensures background wraps correctly */
+  margin-right: 5px;
+}
+
+.project-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  /* background-color:  rgb(99, 61, 229); */
+  padding: 5px 5px 5px 5px;
+  height: 100%;
+}
+
+.flex-full-width {
+  flex: 1 1 100%;
+  width: 100%;
+  display: block;
+  color: rgb(24, 24, 24);
+}

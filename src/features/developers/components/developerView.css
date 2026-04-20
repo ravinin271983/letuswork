@@ -1,0 +1,17 @@
+.head-container {
+  padding-bottom: 10px;
+  height: 70px;
+  min-width: 0;
+  min-height: 0;
+}
+.view-container {
+  margin-left: auto;
+  margin-right: auto;
+  margin-top: 20px;
+  padding-bottom: 10px;
+  min-width: 0px;
+  flex-grow: 1;
+  flex-shrink: 1;
+  display: flex;
+  flex-direction: column;
+}

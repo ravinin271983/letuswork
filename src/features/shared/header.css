@@ -1,0 +1,25 @@
+.link {
+    color: rgb(99, 61, 229);
+    margin-right: 10px;
+    text-decoration: underline;
+}
+.link:hover {
+    color: black;
+    margin-right: 10px;
+    text-decoration: none;
+}
+
+.link-active {
+    color: black;
+    margin-right: 10px;
+    text-decoration: none;
+}
+
+.header-container {
+    margin-left: 10px;
+    margin-right: 10px;
+}
+.link-container {
+    flex-grow: 1;
+    margin-left: auto;
+}

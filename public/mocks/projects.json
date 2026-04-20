@@ -1,0 +1,92 @@
+[
+  {
+    "id": 1,
+    "name": "Project Alpha",
+    "description": "Internal dashboard development for analytics. Internal dashboard development for analytics. Internal dashboard development for analytics. Internal dashboard development for analytics.",
+    "keywords": ["dashboard", "analytics", "internal"],
+    "status": "active",
+    "startDate": "2026-01-10",
+    "endDate": "2026-06-30"
+  },
+  {
+    "id": 2,
+    "name": "Project Beta",
+    "description": "E-commerce platform revamp with modern UI. E-commerce platform revamp with modern UI. E-commerce platform revamp with modern UI. E-commerce platform revamp with modern UI.",
+    "keywords": ["ecommerce", "ui", "react"],
+    "status": "on hold",
+    "startDate": "2025-11-01",
+    "endDate": "2026-04-15"
+  },
+  {
+    "id": 3,
+    "name": "Project Gamma",
+    "description": "Mobile app development for customer engagement. Mobile app development for customer engagement. Mobile app development for customer engagement. Mobile app development for customer engagement.",
+    "keywords": ["mobile", "android", "ios"],
+    "status": "active",
+    "startDate": "2026-02-01",
+    "endDate": "2026-08-20"
+  },
+  {
+    "id": 4,
+    "name": "Project Delta",
+    "description": "Migration of legacy systems to cloud infrastructure.",
+    "keywords": ["cloud", "migration", "aws"],
+    "status": "completed",
+    "startDate": "2025-06-15",
+    "endDate": "2025-12-31"
+  },
+  {
+    "id": 5,
+    "name": "Project Epsilon",
+    "description": "AI-based recommendation engine implementation.",
+    "keywords": ["ai", "ml", "recommendation"],
+    "status": "active",
+    "startDate": "2026-03-05",
+    "endDate": "2026-09-30"
+  },
+  {
+    "id": 6,
+    "name": "Project Zeta",
+    "description": "Website redesign for improved user experience.",
+    "keywords": ["ux", "design", "frontend"],
+    "status": "completed",
+    "startDate": "2025-08-01",
+    "endDate": "2025-10-15"
+  },
+  {
+    "id": 7,
+    "name": "Project Eta",
+    "description": "CRM integration with third-party APIs.",
+    "keywords": ["crm", "api", "integration"],
+    "status": "on hold",
+    "startDate": "2026-01-20",
+    "endDate": "2026-05-30"
+  },
+  {
+    "id": 8,
+    "name": "Project Theta",
+    "description": "Data warehouse setup and reporting tools.",
+    "keywords": ["data", "warehouse", "bi"],
+    "status": "active",
+    "startDate": "2026-02-15",
+    "endDate": "2026-07-31"
+  },
+  {
+    "id": 9,
+    "name": "Project Iota",
+    "description": "Security audit and vulnerability assessment.",
+    "keywords": ["security", "audit", "compliance"],
+    "status": "completed",
+    "startDate": "2025-09-10",
+    "endDate": "2025-11-20"
+  },
+  {
+    "id": 10,
+    "name": "Project Kappa",
+    "description": "Chatbot development for customer support.",
+    "keywords": ["chatbot", "nlp", "support"],
+    "status": "active",
+    "startDate": "2026-03-01",
+    "endDate": "2026-10-01"
+  }
+]

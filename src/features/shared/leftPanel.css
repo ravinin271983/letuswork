@@ -1,0 +1,13 @@
+.left-panel-container {
+    color: rgb(100, 57, 228);
+    height: 100vh;
+    text-align: left;
+    margin-top: 20px;;
+    border-right: 1px solid var(--border);
+}
+
+.navlinks {
+    display: flex;
+    flex-direction: column;
+    padding: 20px;
+}
