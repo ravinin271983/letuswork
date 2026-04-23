@@ -11,7 +11,7 @@ import '@fontsource/roboto/700.css';
 
 function App() {
   return (
-    <BrowserRouter>
+    <>
         <Header />
         <Box
           sx={{
@@ -24,7 +24,7 @@ function App() {
           <LeftPanel />
           <AppRoutes />
         </Box>
-    </BrowserRouter>
+    </>
   )
 }
 

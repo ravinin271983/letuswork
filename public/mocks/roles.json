@@ -1,0 +1,11 @@
+{
+    "Admin": {
+        "permissions": ["view_developers", "view_clients", "view_projects"]
+    },
+    "Developer": {
+        "permissions": ["view_projects"]
+    },
+    "Client": {
+        "permissions": ["view_clients", "view_projects"]
+    }
+}

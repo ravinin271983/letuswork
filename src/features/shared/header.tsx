@@ -15,6 +15,8 @@ import Button from '@mui/material/Button';
 import Tooltip from '@mui/material/Tooltip';
 import MenuItem from '@mui/material/MenuItem';
 import AdbIcon from '@mui/icons-material/Adb';
+import type { Developer } from "../developers/stores/developerStore";
+import type { Client } from "../clients/stores/clientStore";
 
 const pages = [
     { label: 'Home', path: '/' },
@@ -27,7 +29,9 @@ const settings = ['Admin', 'Client', 'Developer', 'Logout'];
 const Header = () => {
     const location = useLocation();
     const selectedItem = location.pathname === "/" ? "home" : location.pathname.slice(1);
+    const [currentRole, setCurrentRole] = React.useState<string>("Admin");
     const [selectedDeveloper, setSelectedDeveloper] = React.useState<null | Developer>(null);
+    const [selectedClient, setSelectedClient] = React.useState<null | Client>(null);
     const [anchorElNav, setAnchorElNav] = React.useState<null | HTMLElement>(null);
     const [anchorElUser, setAnchorElUser] = React.useState<null | HTMLElement>(null);
 
@@ -42,8 +46,9 @@ const Header = () => {
         setAnchorElNav(null);
     };
 
-    const handleCloseUserMenu = () => {
+    const handleCloseUserMenu = (item: string) => {
         setAnchorElUser(null);
+        setCurrentRole(item);
     };
 
     useEffect(() => {
@@ -121,8 +126,8 @@ const Header = () => {
                     open={Boolean(anchorElUser)}
                     onClose={handleCloseUserMenu}
                     >
-                    {settings.map((setting) => (
-                        <MenuItem key={setting} onClick={handleCloseUserMenu}>
+                    {settings.map((setting: string) => (
+                        <MenuItem key={setting} onClick={() => handleCloseUserMenu(setting)}>
                         <Typography sx={{ textAlign: 'center' }}>{setting}</Typography>
                         </MenuItem>
                     ))}
