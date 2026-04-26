@@ -8,7 +8,11 @@
     padding: 10px;
     margin: 10px;
 }
-
+.data-filter {
+    margin-bottom: 10px;
+    display: flex;
+    flex-direction: row;
+}
 .data-table {
     width: 100%;
     overflow-x: auto;

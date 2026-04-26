@@ -15,22 +15,25 @@ export const AuthProvider = ({ children }: { children: React.ReactNode }) => {
     setLoading(false);
   }, []);
 
-  const login = async (payload: LoginPayload) => {
+  const login = async (payload: LoginPayload): Promise<User> => {
     try {
-      setLoading(true);
       const userData = await verifyLogin(payload);
       setUser(userData);
+      console.log("Login successful:", userData);
       localStorage.setItem("user", JSON.stringify(userData));
       setLoading(false);
+      return userData;
     } catch (error) {
-      console.error("Login failed:", error);
+      console.warn("Login failed:", error);
       setLoading(false);
+      throw error;
     }
   };
 
-  const logout = async () => {
+  const logout = async (): Promise<void> => {
     setUser(null);
     localStorage.removeItem("user");
+    console.log("User logged out");
   };
 
   const hasPermission = (permission: string) => {

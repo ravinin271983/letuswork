@@ -1,13 +1,9 @@
 import './App.css'
-import { BrowserRouter } from 'react-router-dom'
 import Header from './features/shared/header'
 import { AppRoutes } from './app/router'
 import LeftPanel from './features/shared/leftPanel'
 import Box from '@mui/material/Box';
-import '@fontsource/roboto/300.css';
-import '@fontsource/roboto/400.css';
-import '@fontsource/roboto/500.css';
-import '@fontsource/roboto/700.css';
+import RightPanel from './features/shared/rightPanel';
 
 function App() {
   return (
@@ -23,6 +19,7 @@ function App() {
         >
           <LeftPanel />
           <AppRoutes />
+          <RightPanel />
         </Box>
     </>
   )

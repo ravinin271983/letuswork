@@ -7,6 +7,7 @@ import type { Project } from "../stores/projectStore";
 import "./projectView.css";
 import Typography from "@mui/material/Typography";
 import ProjectCardGrid from "./projectCardGrid";
+import { getProjectFilterConfigs } from '../utils/filterConfigs';
 
 const columns:ColumnDef<Project>[] = [
     { accessorKey: 'name', header: 'Name', meta: { width: '100%' } },
@@ -19,6 +20,7 @@ const columns:ColumnDef<Project>[] = [
 const ProjectsView = () => {
   const [view, setView] = useState<"table" | "grid">("table");
   const {projects} = useProject();
+  const filterConfigs = getProjectFilterConfigs(projects);
 
   return (
     <div className="view-container">
@@ -29,7 +31,7 @@ const ProjectsView = () => {
 
       {/* Conditional Rendering */}
       {view === "table" ? (
-        <DataTable data={projects} columns={columns} />
+        <DataTable data={projects} columns={columns} filters={filterConfigs} />
       ) : (
         <ProjectCardGrid projects={projects} />
       )}

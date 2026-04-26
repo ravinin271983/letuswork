@@ -1,7 +1,9 @@
 {
+  "exclude": ["node_modules", "dist", "out", "coverage"],
   "files": [],
   "references": [
     { "path": "./tsconfig.app.json" },
     { "path": "./tsconfig.node.json" }
-  ]
+  ],
+  "skipLibCheck": true
 }

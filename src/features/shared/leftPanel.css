@@ -3,7 +3,8 @@
     height: 100vh;
     text-align: left;
     margin-top: 20px;;
-    border-right: 1px solid var(--border);
+    width: 200px;
+    border-right: 0px solid var(--border);
 }
 
 .navlinks {

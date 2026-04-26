@@ -9,7 +9,7 @@ export const ProtectedRoute = ({
   permission?: string;
 }) => {
   const { isAuthenticated, loading, hasPermission } = useAuth();
-
+  console.log('ProtectedRoute - isAuthenticated:', isAuthenticated, 'loading:', loading);
   if (loading) return null;
 
   if (!isAuthenticated) return <Navigate to="/login" />;

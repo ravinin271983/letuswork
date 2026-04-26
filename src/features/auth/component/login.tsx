@@ -1,11 +1,12 @@
 import Modal from "@mui/material/Modal";
-import { useAuthStore } from "../stores/authStore";
 import "./login.css";
-import React, { useState } from "react";
+import React, { useContext, useState, useEffect } from "react";
 import Box from "@mui/material/Box";
 import Button from "@mui/material/Button";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
+import { useNavigate } from "react-router-dom";
+import { AuthContext } from "../../../app/auth/authContext";
 
 const style = {
   position: 'absolute',
@@ -20,10 +21,26 @@ const style = {
   p: 4,
 };
 const Login = () => {
-  const {user, loginUser} = useAuthStore();
+  const navigate = useNavigate();
+  const auth = useContext(AuthContext);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [open, setOpen] = React.useState(user ? false : true);
+  const [error, setError] = useState<String>('');
+
+  if (!auth) {
+    console.log('auth: ', auth);
+    return null;
+  }
+
+  useEffect(() => {
+    console.log('Login rendered');
+  });
+  useEffect(() => {
+    if (auth?.isAuthenticated) {
+      setOpen(false);
+    }
+  }, [auth?.isAuthenticated]);
+  const [open, setOpen] = React.useState(true);
 
   const handleClose = (event, reason: string) => {
     if (reason !== 'backdropClick' && reason !== 'escapeKeyDown') {
@@ -31,10 +48,21 @@ const Login = () => {
     }
   };
 
-  const handleSubmit = (e) => {
-    e.preventDefault(); // Prevents the browser from refreshing
-    console.log("Logging in with:", { email, password });
-    // Add your authentication logic here (e.g., calling an API)
+  const handleSubmit = async () => {
+    try {
+      const user = await auth.login({ email, password });
+
+      if (user) {
+        setOpen(false);
+        setError('');
+        navigate('/');
+      } else {
+        setError('Invalid username or password');
+        console.log('User not found.');
+      }
+    } catch (error) {
+      setError('Invalid username or password');
+    }
   };
 
   return (
@@ -45,10 +73,14 @@ const Login = () => {
         aria-labelledby="modal-modal-title"
         aria-describedby="modal-modal-description"
       >
-        <form onSubmit={handleSubmit}>
         <Box sx={style}>
           <div>
             <Typography id="modal-modal-title" variant="h6" component="h2">Login</Typography>
+          </div>
+          <div>
+            <Typography id="modal-login-failed" variant="subtitle1" color="error">
+              {error}
+            </Typography>
           </div>
           <div>
             <TextField fullWidth id="outlined-basic" label="Email" name="email" 
@@ -59,12 +91,11 @@ const Login = () => {
               variant="outlined" margin="normal" onChange={(e) => setPassword(e.target.value)}/>
           </div>
           <div>
-            <Button variant="contained" type="submit" sx={{ mt: 2 }} onClick={() => loginUser({ email, password })}>
+            <Button variant="contained" type="submit" sx={{ mt: 2 }} onClick={() => handleSubmit()}>
               Sign In
             </Button>
           </div>
         </Box>
-        </form>
       </Modal>
     </div>
   );

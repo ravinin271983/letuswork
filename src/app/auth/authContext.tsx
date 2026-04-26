@@ -18,7 +18,7 @@ export interface AuthContextType {
     isAuthenticated: boolean;
     loading: boolean;
 
-    login: (credentials: LoginPayload) => Promise<void>;
+    login: (credentials: LoginPayload) => Promise<User>;
     logout: () => Promise<void>;
 
     hasPermission: (permission: string) => boolean;

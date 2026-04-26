@@ -2,10 +2,12 @@ import { useState } from "react";
 import { useClient} from '../hooks/useClient';
 import ViewToggle from '../../shared/viewToggle';
 import DataTable from '../../shared/dataTable';
-import CardGrid from '../../shared/dataCardGrid';
 import { type ColumnDef } from '@tanstack/react-table';
 import { type Client } from "../stores/clientStore";
 import ClientCard from "./clientCard";
+import ClientCardGrid from "./clientCardGrid";
+import { getClientFilterConfigs } from '../utils/filterConfigs';
+import "./clientView.css";
 
 const columns:ColumnDef<Client>[] = [
     { accessorKey: 'name', header: 'Name', meta: { width: '100%' } },
@@ -19,6 +21,7 @@ const columns:ColumnDef<Client>[] = [
 const ClientView = () => {
   const [view, setView] = useState<"table" | "grid">("table");
   const {clients} = useClient();
+  const filterConfigs = getClientFilterConfigs(clients);
 
   return (
     <div className="view-container">
@@ -29,13 +32,10 @@ const ClientView = () => {
 
       {/* Conditional Rendering */}
       {view === "table" ? (
-        <DataTable data={clients} columns={columns} />
+        <DataTable data={clients} columns={columns} filters={filterConfigs} />
       ) : (
-        <CardGrid
-          data={clients}
-          renderItem={(client: Client) => (
-            <ClientCard {...client} />
-          )}
+        <ClientCardGrid
+          clients={clients}
         />
       )}
     </div>

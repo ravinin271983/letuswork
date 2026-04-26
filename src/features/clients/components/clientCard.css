@@ -10,7 +10,7 @@
 .text-large {
   font-size: 1.25rem; /* Larger text size */
 }
-.developer-card {
+.client-card {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -18,7 +18,7 @@
   padding: 5px 5px 5px 5px;
   height: 100%;
 }
-.developer-meta {
+.client-meta {
   width: 100%;
   flex: 1 1 100%;
   padding: 5px 5px 5px 5px;
@@ -31,29 +31,29 @@
   width: 100%;
   display: block;
 }
-.developer-details {
+.client-details {
   padding-left: 5px;
   height: 100%;
 }
-.developer-head {
+.client-head {
   width: 100%;
   display: flex;
   flex-direction: row;
   align-items: center;
   justify-content: center;
-  background-color:  rgb(100, 57, 228);
+  /* background-color:  rgb(100, 57, 228); */
   padding: 5px 5px 5px 5px;
 }
-.developer-name {
+.client-name {
   width: 100%;
   flex: 1 1 100%;
   align-content: center;
 }
-.developer-profile-desc {
+.client-profile-desc {
   flex: 1 1 60%;
   height: 100%;
 }
-.developer-description {
+.client-description {
   width: 100%;
   flex: 1 1 100%;
   margin-bottom: 5px;
